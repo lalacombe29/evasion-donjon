@@ -73,18 +73,18 @@ if lab.get_case(7, 9) != ".":         # ... vaincu : la case devient un couloir
 # ...
 
 
-# Jalon 2 : enlever les # devant les lignes suivantes
-# print("Jalon 2")
-# from labyrinthe import Labyrinthe
-# from agent import Agent
-# agent = Agent(Guerrier("Agent", 40, 6), Labyrinthe("niveaux/niveau2.txt"))
-# if agent.pertes_au_pire("D") != 35:
-#     print("KO")
-# sortie = agent.chercher_sortie(agent.construire_arbre())
-# if sortie is None or sortie.profondeur() != 20:   # la sortie est à 20 pas de la racine
-#     print("KO")
-# if len(agent.plus_court_chemin()) - 1 != 20:      # 20 pas
-#     print("KO")
+# Jalon 2
+print("Jalon 2")
+from labyrinthe import Labyrinthe
+from agent import Agent
+agent = Agent(Guerrier("Agent", 40, 6), Labyrinthe("niveaux/niveau2.txt"))
+if agent.pertes_au_pire("D") != 35:
+    print("KO")
+sortie = agent.chercher_sortie(agent.construire_arbre())
+if sortie is None or sortie.profondeur() != 20:   # la sortie est à 20 pas de la racine
+    print("KO")
+if len(agent.plus_court_chemin()) - 1 != 20:      # 20 pas
+    print("KO")
 
 print("Fin des tests. Se sont-ils tous bien passés ???")
 
