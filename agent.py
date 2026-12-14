@@ -7,6 +7,7 @@ from monstre import BESTIAIRE, creer_monstre
 from labyrinthe import Labyrinthe, POTION, SORTIE
 from jeu import entrer_case
 from noeud import Noeud
+import noeud
 
 
 class Agent:
@@ -21,29 +22,59 @@ class Agent:
         racine = Noeud(self._labyrinthe.get_depart())
         deja_dans_arbre: list[tuple[int, int]] = [racine.get_position()]
         file: list[Noeud] = [racine]          # la file du TD9-10 : enfiler = append, défiler = pop(0)
-        # À COMPLÉTER
+        while len(file) > 0:
+            noeud = file.pop(0)
+            for voisin in self._labyrinthe.voisins(noeud.get_position()):
+                if voisin not in deja_dans_arbre:
+                    enfant = Noeud(voisin, noeud)
+                    noeud.ajouter_enfant(enfant)
+                    deja_dans_arbre.append(voisin)
+                    file.append(enfant)
         return racine
 
     def chercher_sortie(self, racine: Noeud) -> Noeud | None:
         """Parcours en largeur de l'arbre, comme affichage_largeur() au TD9-10, mais au lieu d'afficher
         chaque nœud, on s'arrête au premier nœud qui est sur la SORTIE et on le retourne.
         None si la sortie n'est pas dans l'arbre."""
-        # À COMPLÉTER
-        pass
+        file: list[Noeud] = [racine]
+        while len(file) > 0:
+            noeud = file.pop(0)
+            l, c = noeud.get_position()
+            if self._labyrinthe.get_case(l, c) == SORTIE:
+                return noeud
+            for enfant in noeud.get_enfants():
+                file.append(enfant)
+        return None
 
     def plus_court_chemin(self) -> list[tuple[int, int]]:
         """Construit l'arbre, cherche le nœud de la sortie, puis remonte de parent en parent
         jusqu'à la racine. Retourne la liste des positions, du départ à la sortie ([] si pas de chemin)."""
-        # À COMPLÉTER
-        return []
+        racine = self.construire_arbre()
+        noeud = self.chercher_sortie(racine)
+        if noeud is None:
+            return []
+        chemin = []
+        while noeud is not None:
+            chemin.insert(0, noeud.get_position())
+            noeud = noeud.get_parent()
+        return chemin
+        
 
     def suivre(self, chemin: list[tuple[int, int]], pause: float = 0.2) -> None:
         """Joue le chemin pour de vrai, case par case, avec entrer_case() (les mêmes règles que le joueur),
         en affichant toute la carte à chaque pas (time.sleep(pause) pour avoir le temps de voir).
         S'arrête si le héros meurt ou atteint la sortie."""
-        # À COMPLÉTER
-        pass
-
+        for position in chemin[1:]:                 # [1:] : toutes les cases sauf la première
+            if not entrer_case(self._heros, self._labyrinthe, position):   # ← héros PUIS labyrinthe
+                break
+            self._labyrinthe.afficher(position)                             # ← la position, pas le héros
+            print(self._heros)
+            time.sleep(pause)
+            if self._labyrinthe.get_case(position[0], position[1]) == SORTIE:
+                print("VICTOIRE ! L'agent s'est échappé !")
+                return
+        if not self._heros.est_vivant():
+            print("GAME OVER : l'agent est mort...")
     # ---------------- Étape 6 : le chemin sûr ----------------
 
     def pertes_au_pire(self, symbole: str) -> int:
