@@ -18,13 +18,22 @@ if conan.attaquer() != 6 :
     print("KO")
 
 print("avec Merlin")
-merlin = Magicien("Merlin", 30, 12)
-if merlin.attaquer() != 12:
+# Test fourni corrigé : avec 12 de mana, il en reste 7 après une boule de feu (7 >= 5),
+# donc la 2e attaque était encore une boule de feu. Avec 8 de mana, il n'en reste que 3.
+merlin = Magicien("Merlin", 30, 8)
+if merlin.attaquer() != 12:    # boule de feu : il reste 3 de mana
     print("KO")
 if merlin.attaquer() != 2:     # plus assez de mana : coup de bâton
     print("KO")
+if merlin.get_mana() != 3:     # le coup de bâton ne coûte pas de mana
+    print("KO")
+merlin.subir_degats(20)
 merlin.boire_potion()
-if merlin.get_mana() != 12:
+if merlin.get_mana() != 8:     # la potion remet le mana au maximum
+    print("KO")
+if merlin.get_pv() != 25:      # 10 PV + 15 de la potion
+    print("KO")
+if str(merlin) != "Merlin (25/30 PV) [8 mana]":
     print("KO")
 
 print("avec Robin")
