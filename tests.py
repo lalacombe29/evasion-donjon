@@ -1,5 +1,6 @@
 """Tests : lancer « python tests.py ». À compléter avec VOS propres tests (au moins un par classe)."""
 from guerrier import Guerrier
+from archer import Archer
 from magicien import Magicien
 
 print("avec Conan")
@@ -26,7 +27,20 @@ merlin.boire_potion()
 if merlin.get_mana() != 12:
     print("KO")
 
-# À COMPLÉTER : des tests pour Archer, Monstre, Labyrinthe...
+print("avec Robin")
+robin = Archer("Robin", 40, 1.0, 2)   # dextérité 1.0 : il touche toujours
+if robin.attaquer() != 10:            # 1re flèche : touché
+    print("KO")
+if robin.attaquer() != 10:            # 2e flèche : touché
+    print("KO")
+if robin.get_fleches() != 0:          # les 2 flèches ont été consommées
+    print("KO")
+if robin.attaquer() != 2:             # plus de flèche : coup de dague
+    print("KO")
+if str(robin) != "Robin (40/40 PV) [0 flèches]":
+    print("KO")
+
+# À COMPLÉTER : des tests pour Monstre, Labyrinthe...
 # ...
 
 
