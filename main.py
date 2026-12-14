@@ -1,11 +1,13 @@
 """L'Évasion du Donjon - point d'entrée du jeu : python main.py"""
+from agent import Agent
 from personnage import Personnage
 from guerrier import Guerrier
 from archer import Archer
 from magicien import Magicien
 from labyrinthe import Labyrinthe, DIRECTIONS, SORTIE
 from jeu import entrer_case
-# from agent import Agent          # jalon 2 : enlever le # au début de cette ligne
+from monstre import BESTIAIRE
+from agent import Agent          # jalon 2 : enlever le # au début de cette ligne
 
 
 def choisir(question: str, reponses: list[str]) -> str:
@@ -63,8 +65,7 @@ def jouer(heros: Personnage, labyrinthe: Labyrinthe, lumiere: bool) -> None:
 
 def main() -> None:
     print("=== L'Évasion du Donjon ===")
-    mode = choisir("1. Jouer   2. Jouer (mode lumiere)\n> ", ["1", "2"])
-    # Jalon 2 : ajouter au menu  3. Agent : plus court chemin   4. Agent : chemin sûr
+    mode = choisir("1. Jouer   2. Jouer (mode lumiere)   3. Agent : plus court chemin   4. Agent : chemin sûr\n> ", ["1", "2", "3", "4"])    # Jalon 2 : ajouter au menu  3. Agent : plus court chemin   4. Agent : chemin sûr
     niveau = choisir("Niveau 1 ou 2 ? ", ["1", "2"])
     if niveau == "1":
         labyrinthe = Labyrinthe("niveaux/niveau1.txt")
@@ -72,7 +73,23 @@ def main() -> None:
         labyrinthe = Labyrinthe("niveaux/niveau2.txt")
     if mode in ("1", "2"):
         jouer(choisir_heros(), labyrinthe, lumiere=(mode == "2"))
-
+    elif mode == "3":
+        agent = Agent(Guerrier("Agent", 40, 6), labyrinthe)
+        agent.suivre(agent.plus_court_chemin())
+    elif mode == "4":
+        agent = Agent(Guerrier("Agent", 40, 6), labyrinthe)
+        a_eviter: list[tuple[int, int]] = []
+        chemin = agent.plus_court_chemin(a_eviter)
+        while chemin != []:
+            if agent.pv_au_pire(chemin) > 0:
+                agent.suivre(chemin)            # chemin sûr : on le suit
+                return
+            print("Trop dangereux !", chemin)
+            for position in chemin:
+                if labyrinthe.get_case(position[0], position[1]) in BESTIAIRE:
+                    a_eviter.append(position)     # on évite les monstres de ce chemin
+            chemin = agent.plus_court_chemin(a_eviter)
+        print("Pas de chemin sûr : l'agent reste à l'abri.")
 
 if __name__ == "__main__":
     main()
