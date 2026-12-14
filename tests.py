@@ -4,6 +4,7 @@ from archer import Archer
 from magicien import Magicien
 from labyrinthe import Labyrinthe
 
+
 print("avec Conan")
 conan = Guerrier("Conan", 40, 6)
 conan.subir_degats(5)
@@ -86,3 +87,5 @@ if lab.get_case(7, 9) != ".":         # ... vaincu : la case devient un couloir
 #     print("KO")
 
 print("Fin des tests. Se sont-ils tous bien passés ???")
+
+
