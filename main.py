@@ -21,8 +21,13 @@ def choisir_heros() -> Personnage:
     Héros conseillés : Guerrier(nom, 40, 6), Archer(nom, 40, 0.85, 15), Magicien(nom, 30, 40)."""
     choix = choisir("Votre héros : 1. Guerrier   2. Archer   3. Magicien\n> ", ["1", "2", "3"])
     nom = input("Son nom : ").strip()
-    # À COMPLÉTER
-    pass
+    if choix == "1":
+        return Guerrier(nom, 40, 6)
+    elif choix == "2":
+        return Archer(nom, 40, 0.85, 15)
+    else:
+        return Magicien(nom, 30, 40)
+    
 
 
 def jouer(heros: Personnage, labyrinthe: Labyrinthe, lumiere: bool) -> None:
