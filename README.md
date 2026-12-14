@@ -4,10 +4,7 @@ Projet de Louis-Arthur LACOMBE (A) et Yohan DIXNEUF (B) - TD13-16 Structures de 
 
 ## Le jeu
 
-Le héros (un guerrier, un archer ou un magicien) doit s'échapper d'un labyrinthe peuplé de gobelins, de squelettes
-et de dragons. On joue soit dans le noir (on ne voit que les passages autour de soi), soit en mode lumière (toute la
-carte est affichée en couleur). Un agent automatique peut aussi jouer seul : il suit le plus court chemin (menu 3),
-ou cherche un chemin sûr, où il survit même si les monstres frappent toujours au maximum (menu 4).
+Le héros (un guerrier, un archer ou un magicien) doit s'échapper d'un labyrinthe peuplé de gobelins, de squelettes et de dragons. On joue soit dans le noir (on ne voit que les passages autour de soi), soit en mode lumière (toute la carte est affichée en couleur). Un agent automatique peut aussi jouer seul : il suit le plus court chemin (menu 3), ou cherche un chemin sûr, où il survit même si les monstres frappent toujours au maximum (menu 4).
 
 ## Installation
 

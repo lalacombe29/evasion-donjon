@@ -1,5 +1,4 @@
 """L'Évasion du Donjon - point d'entrée du jeu : python main.py"""
-from agent import Agent
 from personnage import Personnage
 from guerrier import Guerrier
 from archer import Archer
@@ -7,6 +6,7 @@ from magicien import Magicien
 from labyrinthe import Labyrinthe, DIRECTIONS, SORTIE
 from jeu import entrer_case
 from monstre import BESTIAIRE
+from agent import Agent
 
 
 def choisir(question: str, reponses: list[str]) -> str:
@@ -52,14 +52,14 @@ def jouer(heros: Personnage, labyrinthe: Labyrinthe, lumiere: bool) -> None:
         if touche == "x":
             print("Vous avez abandonné le donjon.")
             return
-        d_ligne, d_colonne = DIRECTIONS[touche]
+        nom, d_ligne, d_colonne = DIRECTIONS[touche]
         nouvelle_position = (position[0] + d_ligne, position[1] + d_colonne)
         if entrer_case(heros, labyrinthe, nouvelle_position):
             position = nouvelle_position
             if labyrinthe.get_case(*position) == SORTIE:
                 print("VICTOIRE !")
                 return
-    
+    print("GAME OVER")      # on sort de la boucle seulement si le héros n'a plus de PV
 
 
 def main() -> None:
