@@ -2,6 +2,7 @@
 from guerrier import Guerrier
 from archer import Archer
 from magicien import Magicien
+from labyrinthe import Labyrinthe
 
 print("avec Conan")
 conan = Guerrier("Conan", 40, 6)
@@ -49,7 +50,25 @@ if robin.attaquer() != 2:             # plus de flèche : coup de dague
 if str(robin) != "Robin (40/40 PV) [0 flèches]":
     print("KO")
 
-# À COMPLÉTER : des tests pour Monstre, Labyrinthe...
+print("avec le labyrinthe")
+lab = Labyrinthe("niveaux/niveau1.txt")
+if lab.get_depart() != (1, 1):        # le H est en ligne 1, colonne 1
+    print("KO")
+if lab.get_case(1, 1) != ".":         # le H a été remplacé par un couloir
+    print("KO")
+if lab.get_case(9, 19) != "S":        # la sortie
+    print("KO")
+if lab.get_case(-1, 0) != "#":        # hors de la grille (au-dessus) : un mur
+    print("KO")
+if lab.get_case(0, 99) != "#":        # hors de la grille (à droite) : un mur
+    print("KO")
+if lab.get_case(7, 9) != "K":         # un squelette...
+    print("KO")
+lab.vider_case(7, 9)
+if lab.get_case(7, 9) != ".":         # ... vaincu : la case devient un couloir
+    print("KO")
+
+# À COMPLÉTER : des tests pour Monstre...
 # ...
 
 
