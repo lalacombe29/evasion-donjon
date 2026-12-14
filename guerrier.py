@@ -13,7 +13,7 @@ class Guerrier(Personnage):
         return self._force
 
     def get_armure(self) -> int:
-        # À COMPLÉTER
+        # À COMPLÉTERDFGHJHGFRDE
         pass
 
     def attaquer(self) -> int:
