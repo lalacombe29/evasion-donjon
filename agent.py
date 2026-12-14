@@ -15,7 +15,7 @@ class Agent:
         self._heros: Guerrier = heros
         self._labyrinthe: Labyrinthe = labyrinthe
 
-    def construire_arbre(self) -> Noeud:
+    def construire_arbre(self, a_eviter: list[tuple[int, int]] | None = None) -> Noeud:
         """Construit l'arbre des chemins, niveau par niveau, à partir du départ (la racine).
         Chaque case n'apparaît qu'UNE fois dans l'arbre (voir le pseudo-code dans le sujet).
         Étape 6 : les cases dont le symbole est dans `eviter` sont traitées comme des murs."""
@@ -25,7 +25,7 @@ class Agent:
         while len(file) > 0:
             noeud = file.pop(0)
             for voisin in self._labyrinthe.voisins(noeud.get_position()):
-                if voisin not in deja_dans_arbre:
+                if voisin not in deja_dans_arbre and (a_eviter is None or voisin not in a_eviter):
                     enfant = Noeud(voisin, noeud)
                     noeud.ajouter_enfant(enfant)
                     deja_dans_arbre.append(voisin)
@@ -46,10 +46,9 @@ class Agent:
                 file.append(enfant)
         return None
 
-    def plus_court_chemin(self) -> list[tuple[int, int]]:
-        """Construit l'arbre, cherche le nœud de la sortie, puis remonte de parent en parent
-        jusqu'à la racine. Retourne la liste des positions, du départ à la sortie ([] si pas de chemin)."""
-        racine = self.construire_arbre()
+    def plus_court_chemin(self, a_eviter: list[tuple[int, int]] | None = None) -> list[tuple[int, int]]:        
+        """Construit l'arbre, cherche le nœud de la sortie, puis remonte de parent en parent jusqu'à la racine. Retourne la liste des positions, du départ à la sortie ([] si pas de chemin)."""
+        racine = self.construire_arbre(a_eviter)
         noeud = self.chercher_sortie(racine)
         if noeud is None:
             return []
@@ -83,12 +82,21 @@ class Agent:
         donc le monstre riposte (tours - 1) fois, de (degats_max - armure) à chaque fois (jamais négatif).
         Exemple : contre un Dragon -> 35."""
         monstre = creer_monstre(symbole)
-        # À COMPLÉTER
-        pass
+        tours = math.ceil(monstre.get_pv() / self._heros.get_force())          # coups pour tuer le monstre
+        par_riposte = max(0, monstre.get_degats_max() - self._heros.get_armure())  # PV perdus par riposte
+        return (tours - 1) * par_riposte                                       # il meurt avant sa dernière riposte
 
     def pv_au_pire(self, chemin: list[tuple[int, int]]) -> int:
         """PV restants à la sortie si on suit ce chemin « au pire » :
         un monstre enlève ses pertes au pire, une potion rend 15 PV (sans dépasser le maximum).
         Retourne 0 si le guerrier meurt en route."""
-        # À COMPLÉTER
-        pass
+        pv = self._heros.get_pv()
+        for position in chemin[1:]:
+            case = self._labyrinthe.get_case(position[0], position[1])
+            if case in BESTIAIRE:
+                pv = pv - self.pertes_au_pire(case)
+            elif case == POTION:
+                pv = min(self._heros.get_pv_max(), pv + 15)
+            if pv <= 0:
+                return 0
+        return pv
