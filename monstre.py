@@ -12,11 +12,10 @@ class Monstre(Personnage):
         self._degats_max: int = degats_max
 
     def get_degats_max(self) -> int:
-        # À COMPLÉTER
         return self._degats_max
 
     def attaquer(self) -> int:
-        # À COMPLÉTER : un nombre entier au hasard entre degats_min et degats_max -> random.randint(a, b)
+        # un nombre entier au hasard entre degats_min et degats_max -> random.randint(a, b)
         return random.randint(self._degats_min, self._degats_max)
 
 
