@@ -3,6 +3,7 @@ from guerrier import Guerrier
 from archer import Archer
 from magicien import Magicien
 from labyrinthe import Labyrinthe
+from monstre import creer_monstre
 
 
 print("avec Conan")
@@ -69,8 +70,19 @@ lab.vider_case(7, 9)
 if lab.get_case(7, 9) != ".":         # ... vaincu : la case devient un couloir
     print("KO")
 
-# À COMPLÉTER : des tests pour Monstre...
-# ...
+print("avec le monstre")
+gobelin = creer_monstre("G")
+if str(gobelin) != "Gobelin (10/10 PV)":     # nom et PV du bestiaire
+    print("KO")
+if gobelin.get_degats_max() != 4:
+    print("KO")
+for i in range(100):                          # l'attaque est aléatoire : on la teste 100 fois
+    degats = gobelin.attaquer()
+    if degats < 1 or degats > 4:              # toujours entre degats_min et degats_max
+        print("KO")
+gobelin.subir_degats(50)
+if gobelin.get_pv() != 0 or gobelin.est_vivant():   # un monstre meurt, sans PV négatifs
+    print("KO")
 
 
 # Jalon 2
