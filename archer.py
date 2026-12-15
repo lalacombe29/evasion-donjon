@@ -18,7 +18,7 @@ class Archer(Personnage):
         if self._fleches == 0:
             return 2
         self._fleches -= 1
-        if random.random() < self._dexterite:
+        if random.random() < self._dexterite:   #donne un nombre au hasard entre 0 et 1 et si plus petit que la dextérité, le tir touche et fait 10 de degats, sinon le tir rate et ne fait rien
             return 10
         return 0
 

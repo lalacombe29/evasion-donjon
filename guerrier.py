@@ -19,7 +19,5 @@ class Guerrier(Personnage):
         return self._force
 
     def subir_degats(self, degats: int) -> None:
-        # À COMPLÉTER : l'armure réduit les dégâts de self._armure (jamais de dégâts négatifs !),
-        # puis on appelle la méthode du parent : super().subir_degats(...)
         degats_reels = max(0, degats - self._armure)
         super().subir_degats(degats_reels)
