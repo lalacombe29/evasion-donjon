@@ -16,11 +16,11 @@ Claude Code.
 - **Objectif** : que l'IA comprenne le projet et ce que j'avais déjà fait
 - **Prompt** (copier le prompt exact) :
   ```
-  Salut j'ai besoin que tu m'aides pour mon projet stp lis bien tout le doc des consignes et mets toi en tete que j'ai deja fait la partie 1 des consignes sur td13-16
+  Salut j'ai besoin que tu m'aides pour mon projet j'ai deja presque finit la partie 1 des consignes mais je suis bloqué (avec en piece jointe une photo de la fin de la partie 1)
   ```
-- **Résultat** : l'IA a lu le sujet et posé des questions (binôme, niveau, GitHub, date de rendu). On a choisi de
-  travailler avec des pistes et des textes à trous, et de ne demander le code complet que si je bloque.
-- **Gardé / rejeté** : J'ai gardé la méthode des textes à trous jusqu'au bout.
+- **Résultat** : l'IA a lu le prompt et posé des questions (binôme, niveau, GitHub, date de rendu). On a choisi de
+  travailler avec des petits cours pour expliquer les fonctions et comment elles sont construites, et de ne pas donner le code complet.
+- **Gardé / rejeté** : J'ai gardé la méthode des cours "explicatifs" jusqu'au bout.
 - **Vérifié** : J'ai posé des questions à l'IA pour vérifier qu'elle avait bien compris le sujet.
 - **Appris** : Poser de bonnes questions, sans demander directement la réponse.
 
@@ -53,7 +53,7 @@ Claude Code.
 
 ---
 
-## Entrée 4 - 2026-12-14 - combat() et entrer_case() (auteur : B)
+## Entrée 4 - 2026-12-14 - combat() et entrer_case() (auteur : A)
 
 - **Objectif** : afficher l'armure du Guerrier pendant le combat
 - **Prompt** (copier le prompt exact) :
@@ -74,8 +74,7 @@ Claude Code.
   ```
   reformule j'ai pas compris ce que je devaiss modifier
   ```
-- **Résultat** : j'avais inversé le héros et le labyrinthe dans `entrer_case()`, et donné le héros au lieu de la
-  position à `afficher()`. L'IA m'a montré mes erreurs puis j'ai corrigé. L'agent gagne au niveau 1 et meurt au niveau 2 (4 dragons sur le
+- **Résultat** : j'avais inversé le héros et le labyrinthe dans `entrer_case()`, et donné le héros au lieu de la position à `afficher()`. L'IA m'a montré mes erreurs puis j'ai corrigé. L'agent gagne au niveau 1 et meurt au niveau 2 (4 dragons sur le
   plus court chemin).
 - **Gardé / rejeté** : Au départ, je n'avais compris ni le sens de la fonction, ni comment m'y prendre.
 - **Vérifié** : L'agent a été lancé sur les deux niveaux : il gagne au niveau 1 et meurt au niveau 2.
@@ -127,10 +126,17 @@ Claude Code.
 
 ---
 
-## Entrée N - AAAA-MM-JJ - Codé sans IA : 
+## Entrée N - AAAA-MM-JJ - Codé sans IA pour Yohan: 
 
-- **Ce que j'ai codé moi-même** :
-- **Difficulté rencontrée et comment je l'ai résolue** :
+- **Ce que j'ai codé moi-même** :archer.py, magicien.py, noeud.py, combat() dans jeu.py, get_case() et vider_case() et decrire() dans labyrinthe.py
+- **Difficulté rencontrée et comment je l'ai résolue** : J'ai souvent demandé de l'aide à l'IA pour m'aider à trouver la réponse mais sans copier coller un code.
+
+---
+
+## Entrée N - AAAA-MM-JJ - Codé sans IA pour Louis-Arthur: 
+
+- **Ce que j'ai codé moi-même** : 
+- **Difficulté rencontrée et comment je l'ai résolue** : 
 
 ---
 
