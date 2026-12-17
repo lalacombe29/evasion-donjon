@@ -45,7 +45,7 @@ def entrer_case(heros: Personnage, labyrinthe: Labyrinthe, position: tuple[int, 
     if case in BESTIAIRE:                       # case in BESTIAIRE est vrai si le symbole est une clé du dictionnaire des monstres ("G", "K" ou "D").
         monstre = creer_monstre(case)           # on crée le monstre correspondant au symbole de la case
         if combat(heros, monstre):
-            labyrinthe.vider_case(l, c)
+            labyrinthe.vider_case(l, c)         #le monstre est mort on vide la case  
             return True                         #S'il gagne (combat() renvoie True) : le monstre disparaît de la carte (vider_case) et le héros entre.
         return False                            #S'il perd : il n'entre pas, et il est mort. La boucle de jouer() s'arrête alors, et c'est GAME OVER.
     if case == POTION:
