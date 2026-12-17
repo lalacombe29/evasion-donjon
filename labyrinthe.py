@@ -1,6 +1,6 @@
-import os
+import os                           #construire le chemin du fichier
 
-from colorama import Fore, Style, just_fix_windows_console
+from colorama import Fore, Style, just_fix_windows_console    #mettre en couleur    
 
 just_fix_windows_console()   # pour que les couleurs marchent dans le terminal Windows
 
@@ -25,32 +25,32 @@ class Labyrinthe:
     Une position est un tuple (ligne, colonne) ; la case en haut à gauche est (0, 0)."""
 
     def __init__(self, chemin_fichier: str) -> None:
-        # chemin pris depuis le dossier de ce fichier : marche même si Python est lancé ailleurs
+        # chemin pris depuis le dossier de ce fichier : marche même si Python est lancé depuis un autre dossier
         chemin_fichier = os.path.join(os.path.dirname(os.path.abspath(__file__)), chemin_fichier)
-        self._grille: list[list[str]] = []
+        self._grille: list[list[str]] = []                          #On crée une liste vide  
         with open(chemin_fichier, encoding="utf-8") as fichier:
-            for ligne in fichier:
-                if ligne.strip() != "":                          # on ignore les lignes vides
-                    self._grille.append(list(ligne.rstrip("\n")))  # une ligne = une liste de caractères
-        self._depart: tuple[int, int] = (0, 0)
-        for l in range(len(self._grille)):              # l = numéro de la ligne
-            for c in range(len(self._grille[l])):       # c = numéro de la colonne
-                if self._grille[l][c] == DEPART:
-                    self._depart = (l, c)
-                    self._grille[l][c] = VIDE
+            for ligne in fichier:                               #on lit ligne par ligne
+                if ligne.strip() != "":                          # on ignore les lignes vides (strip enleve les espaces si il ne reste rien)
+                    self._grille.append(list(ligne.rstrip("\n")))  # une ligne devient une liste de caractères (rstrip enlève le retour à la ligne)
+        self._depart: tuple[int, int] = (0, 0)          #on cherche H
+        for l in range(len(self._grille)):              #on utilise range(len(liste)) parce qu'on a besoin des numéros, pas seulement du contenu des cases.
+            for c in range(len(self._grille[l])):       
+                if self._grille[l][c] == DEPART:           #cherche H
+                    self._depart = (l, c)               #Quand on trouve le H, on retient sa position dans _depart
+                    self._grille[l][c] = VIDE           #on remplace le H par un couloir (le héros va se déplacer sur cette case)
 
     def get_depart(self) -> tuple[int, int]:
         return self._depart
 
     def get_case(self, l: int, c: int) -> str:
         """Le contenu de la case (l, c). En dehors de la grille : on fait comme si c'était un mur."""
-        if l < 0 or l >= len(self._grille) or c < 0 or c >= len(self._grille[0]):
+        if l < 0 or l >= len(self._grille) or c < 0 or c >= len(self._grille[0]):       # si on est en dehors de la grille, on renvoie un mur
             return MUR
-        return self._grille[l][c]
+        return self._grille[l][c]           #sinon on renvoie le contenu de la case (l, c)
 
     def vider_case(self, l: int, c: int) -> None:
         """La case devient un couloir (monstre vaincu, potion bue)."""
-        self._grille[l][c] = VIDE
+        self._grille[l][c] = VIDE           #quand un monstre est vaincu ou qu'une potion est bue, pour qu'ils disparaissent de la carte.
 
     def decrire(self, position: tuple[int, int]) -> None:
         """Vue du héros, qui ne voit que immédiatement autour de sa case. Exemple d'affichage :
