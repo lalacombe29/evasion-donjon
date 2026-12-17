@@ -135,17 +135,17 @@ Claude Code.
 
 ## Entrée N - AAAA-MM-JJ - Codé sans IA pour Louis-Arthur: 
 
-- **Ce que j'ai codé moi-même** : 
-- **Difficulté rencontrée et comment je l'ai résolue** : 
+- **Ce que j'ai codé moi-même** : monstre.py , guerrier.py et main.py.
+- **Difficulté rencontrée et comment je l'ai résolue** : J'ai eu du mal surtout dans le main.py. La compréhension était bonne mais lorsqu'il faut écrire c'est la ou ça devient compliqué. J'ai donc demander a l'ia de m'aider mais en essayant ne pas juste copié mais faire d'une autre manière et comprendre ce qu'il me disait.
 
 ---
 
 ## Bilan du jalon 1 (fin du TD13-14)
 
-- Ce que l'IA nous a fait gagner :
+- Ce que l'IA nous a fait gagner : nous n'avons pas eu besoin de l'ia car nous n'avons pas commencer à coder. Ce que nous avons fait pendant la seance était de se connecter sur les différentes plateformes
 - Ce qu'elle a mal fait / ce qu'on a dû corriger :
 
 ## Bilan du jalon 2 (fin du TD15-16)
 
-- Ce que l'IA nous a fait gagner :
-- Ce qu'elle a mal fait / ce qu'on a dû corriger :
+- Ce que l'IA nous a fait gagner : Elle nous a fait gagner du temps en terme d'écriture. Les directions étaient clair mais là où nous avons eu
+- Ce qu'elle a mal fait / ce qu'on a dû corriger :Lorqu'il y avait des erreurs dans le code de temps en temps elle nous disait de faire certaine chose mais qui me fonctionnait pas.
