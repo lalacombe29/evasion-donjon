@@ -74,20 +74,20 @@ def main() -> None:
         jouer(choisir_heros(), labyrinthe, lumiere=(mode == "2"))
     elif mode == "3":
         agent = Agent(Guerrier("Agent", 40, 6), labyrinthe)
-        agent.suivre(agent.plus_court_chemin())
+        agent.suivre(agent.plus_court_chemin())                     #On crée un agent qui contrôle un Guerrier. On calcule le plus court chemin, puis il le suit
     elif mode == "4":
         agent = Agent(Guerrier("Agent", 40, 6), labyrinthe)
-        a_eviter: list[tuple[int, int]] = []
+        a_eviter: list[tuple[int, int]] = []                        #On crée l'agent, une liste vide de cases à éviter
         chemin = agent.plus_court_chemin(a_eviter)
-        while chemin != []:
+        while chemin != []:                     #Tant qu'il existe un chemin, on l'examine. Une liste vide veut dire « pas de chemin »
             if agent.pv_au_pire(chemin) > 0:
-                agent.suivre(chemin)            # chemin sûr : on le suit
+                agent.suivre(chemin)            #Si le Guerrier survit au pire sur ce chemin, il est sûr : l'agent le suit
                 return
             print("Trop dangereux !", chemin)
             for position in chemin:
-                if labyrinthe.get_case(position[0], position[1]) in BESTIAIRE:
+                if labyrinthe.get_case(position[0], position[1]) in BESTIAIRE:    #On parcourt ses cases et on ajoute chaque monstre du chemin à la liste a_eviter
                     a_eviter.append(position)     # on évite les monstres de ce chemin
-            chemin = agent.plus_court_chemin(a_eviter)
+            chemin = agent.plus_court_chemin(a_eviter)              #On recalcule un chemin en traitant ces monstres comme des murs car trop dangereux on risque de mourir.  
         print("Pas de chemin sûr : l'agent reste à l'abri.")
 
 if __name__ == "__main__":
