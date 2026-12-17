@@ -126,6 +126,21 @@ Claude Code.
 
 ---
 
+## Entrée 9 - 2026-12-17 - Commits et push faits par l'IA (auteur : B)
+
+- **Objectif** : enregistrer notre travail sur GitHub, parce que j'avais du mal à faire les commits moi-même
+- **Prompt** (copier le prompt exact) :
+  ```
+  peux tu m'aider à commit car je ne peux je suis bloqué stp
+  ```
+- **Résultat** : l'IA a fait quelques commits à ma place. C'est pour ça que Claude apparaît comme co-auteur sur ces commits dans GitHub (ligne
+  `Co-Authored-By: Claude`). À partir du 17/12, j'ai réussi à faire ça tout seul.
+- **Gardé / rejeté** : L'IA m'aide si  je n'arrive pas à faire de commit.
+- **Vérifié** : J'ai vérifié que Louis-Arthur avait bien reçu mon code.
+- **Appris** : Le code marchait quand même et les commits étaient bien fait
+
+---
+
 ## Entrée N - AAAA-MM-JJ - Codé sans IA pour Yohan: 
 
 - **Ce que j'ai codé moi-même** :archer.py, magicien.py, noeud.py, combat() dans jeu.py, get_case() et vider_case() et decrire() dans labyrinthe.py
