@@ -14,22 +14,22 @@ class Agent:
         self._heros: Guerrier = heros
         self._labyrinthe: Labyrinthe = labyrinthe
 
-    def construire_arbre(self, a_eviter: list[tuple[int, int]] | None = None) -> Noeud:
+    def construire_arbre(self, a_eviter: list[tuple[int, int]] | None = None) -> Noeud:        #elle reçoit a_eviter et si y'a rien c'est None   
         """Construit l'arbre des chemins, niveau par niveau, à partir du départ (la racine).
         Chaque case n'apparaît qu'UNE fois dans l'arbre (voir le pseudo-code dans le sujet).
         Étape 6 : les cases dont le symbole est dans `eviter` sont traitées comme des murs."""
         racine = Noeud(self._labyrinthe.get_depart())               #racine = case départ
         deja_dans_arbre: list[tuple[int, int]] = [racine.get_position()]       #la liste des cases déjà mises dans l'arbre sinon l'agent fait des allers-retours A-B-A-B-A-B-...
-        file: list[Noeud] = [racine]          # la file du TD9-10 : enfiler = append, défiler = pop(0)
+        file: list[Noeud] = [racine]          # la file d'attente du TD9-10 : enfiler = append, défiler = pop(0)   
         while len(file) > 0:
-            noeud = file.pop(0)                 #tant qu'il reste des nœuds à traiter, on prend le premier de la file.
+            noeud = file.pop(0)                 #tant qu'il reste des nœuds à traiter, on retire le premier de la file et on le renvoie.
             for voisin in self._labyrinthe.voisins(noeud.get_position()):       #on regarde toutes les cases voisines qui ne sont pas des murs, grâce à voisins() de labyrinthe.py.
                 if voisin not in deja_dans_arbre and (a_eviter is None or voisin not in a_eviter):          #on garde la voisine seulement si deux conditions sont vraies : elle n'est pas encore dans l'arbre ; elle n'est pas à éviter.
                     enfant = Noeud(voisin, noeud)           #on crée le nouveau nœud, avec le nœud actuel comme parent. On le relie ensuite comme enfant : le lien va donc dans les deux sens.
                     noeud.ajouter_enfant(enfant)
                     deja_dans_arbre.append(voisin)          #on note la case comme visitée, pour ne pas la remettre dans l'arbre plus tard.
-                    file.append(enfant)
-        return racine                                       #on renvoie la racine. À partir d'elle, on peut atteindre tout l'arbre par les enfants.
+                    file.append(enfant)                     #on met le nouveau noeud à la fin de la file  
+        return racine                                       #on renvoie la racine. La file est vide.
 
     def chercher_sortie(self, racine: Noeud) -> Noeud | None:
         """Parcours en largeur de l'arbre, comme affichage_largeur() au TD9-10, mais au lieu d'afficher
@@ -51,11 +51,11 @@ class Agent:
         noeud = self.chercher_sortie(racine)            
         if noeud is None:
             return []               #si la sortie est introuvable, on renvoie une liste vide.
-        chemin = []
+        chemin = []             #le chemin commence vide, et on va le remplir en remontant de parent en parent depuis la sortie jusqu'à la racine.
         while noeud is not None:                #on remonte de parent en parent, depuis la sortie jusqu'à la racine.
             chemin.insert(0, noeud.get_position())      #À chaque tour, on ajoute la position au début de la liste avec insert(0, ...)
             noeud = noeud.get_parent()              
-        return chemin                           #Quand on arrive à la racine, son parent vaut None : la boucle s'arrête.
+        return chemin                           #renvoie le chemin complet.
         
 
     def suivre(self, chemin: list[tuple[int, int]], pause: float = 0.2) -> None:
@@ -63,12 +63,12 @@ class Agent:
         en affichant toute la carte à chaque pas (time.sleep(pause) pour avoir le temps de voir).
         S'arrête si le héros meurt ou atteint la sortie."""
         for position in chemin[1:]:                 # « toutes les cases sauf la première ». La première est le départ, où le héros se trouve déjà.
-            if not entrer_case(self._heros, self._labyrinthe, position):   # on essaie d'entrer dans la case, avec les mêmes règles que le joueur
+            if not entrer_case(self._heros, self._labyrinthe, position):   # on essaie d'entrer dans la case, avec les mêmes règles que le joueur. False s'il est mort et True s'il est entré   
                 break                                                       #Si entrer_case() renvoie False, le héros est mort pendant un combat : break arrête la boucle.
             self._labyrinthe.afficher(position)                             # on affiche la carte avec le héros à sa nouvelle position, puis ses PV.
-            print(self._heros)
+            print(self._heros)                      #on affiche ses pv  et le héros   
             time.sleep(pause)                                       #On attend pour avoir le temps de voir l'agent avancer pour que l'affichage soit lisible.
-            if self._labyrinthe.get_case(position[0], position[1]) == SORTIE:
+            if self._labyrinthe.get_case(position[0], position[1]) == SORTIE:       #si les positions dans le tuples ( , ) sont égales à la position de la sortie, on a gagné et on s'arrête.
                 print("VICTOIRE ! L'agent s'est échappé !")
                 return
         if not self._heros.est_vivant():
