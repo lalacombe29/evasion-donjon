@@ -14,13 +14,13 @@ class Magicien(Personnage):
 
     def attaquer(self) -> int:
         if self._mana < 5:
-            return 2
+            return 2                #coup de bâton
         self._mana -= 5
         return 12
 
     def boire_potion(self) -> None:
-        super().boire_potion()
-        self._mana = self._mana_max
+        super().boire_potion()          #on gagne 15pv avec la potion
+        self._mana = self._mana_max      #son mana remonte a son max 
 
     def __str__(self) -> str:
         return super().__str__() + f" [{self._mana} mana]"

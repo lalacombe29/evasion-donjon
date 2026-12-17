@@ -22,8 +22,8 @@ def combat(heros: Personnage, monstre: Personnage) -> bool:
         if monstre.est_vivant():
             degats = monstre.attaquer()
             heros.subir_degats(degats)
-            if isinstance(heros, Guerrier):
-                bloques = min(heros.get_armure(), degats)   # l'armure ne bloque pas plus que les dégâts
+            if isinstance(heros, Guerrier):                 #Le isinstance sert donc de garde : on n'appelle get_armure() que si le héros est vraiment un Guerrier. Les autres héros passent dans le else, avec l'affichage simple.
+                bloques = min(heros.get_armure(), degats)   # l'armure ne bloque pas plus que les dégâts (elle prend le min)
                 perdus = degats - bloques
                 print(f"  {monstre.get_nom()} inflige {degats} dégâts - {bloques} bloqués par l'armure = {perdus} PV perdus -> {heros}")
             else:
@@ -38,17 +38,17 @@ def entrer_case(heros: Personnage, labyrinthe: Labyrinthe, position: tuple[int, 
     - potion : il la boit, la case est vidée, il entre ;
     - sinon (couloir, sortie) : il entre."""
     l, c = position
-    case = labyrinthe.get_case(l, c)
+    case = labyrinthe.get_case(l, c)        #on déballe la position puis on regarde ce qu'il y a dedans la case
     if case == MUR:
         print("Aïe, un mur !")
-        return False
-    if case in BESTIAIRE:                       # G, K ou D
-        monstre = creer_monstre(case)
+        return False                            # le héros n'entre pas dans la case : on renvoie false
+    if case in BESTIAIRE:                       # case in BESTIAIRE est vrai si le symbole est une clé du dictionnaire des monstres ("G", "K" ou "D").
+        monstre = creer_monstre(case)           # on crée le monstre correspondant au symbole de la case
         if combat(heros, monstre):
             labyrinthe.vider_case(l, c)
-            return True
-        return False
+            return True                         #S'il gagne (combat() renvoie True) : le monstre disparaît de la carte (vider_case) et le héros entre.
+        return False                            #S'il perd : il n'entre pas, et il est mort. La boucle de jouer() s'arrête alors, et c'est GAME OVER.
     if case == POTION:
-        heros.boire_potion()
+        heros.boire_potion()                    #une potion. Le héros la boit, puis elle disparaît de la carte. heros.boire_potion(), pour un Magicien, son mana remonte aussi.
         labyrinthe.vider_case(l, c)
     return True

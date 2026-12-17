@@ -13,7 +13,7 @@ def choisir(question: str, reponses: list[str]) -> str:
     """Pose la question jusqu'à obtenir une des réponses autorisées (fourni)."""
     choix = ""
     while choix not in reponses:
-        choix = input(question).strip().lower()
+        choix = input(question).strip().lower()         #.strip() enlève les espaces autour, et .lower() met en minuscules
     return choix
 
 
@@ -40,22 +40,22 @@ def jouer(heros: Personnage, labyrinthe: Labyrinthe, lumiere: bool) -> None:
       - calculer la case de destination grâce à DIRECTIONS, puis appeler entrer_case() ;
       - si le héros est entré : il change de position ; si c'est la SORTIE -> VICTOIRE !
     Si le héros meurt : GAME OVER."""
-    position = labyrinthe.get_depart()
+    position = labyrinthe.get_depart()              #le héros commence sur la case de départ
 
     while heros.get_pv() > 0:
         if lumiere:
-            labyrinthe.afficher(position)
+            labyrinthe.afficher(position)           #afficher la carte en couleur  
         else:
             labyrinthe.decrire(position)
         print(heros)
-        touche = choisir("Déplacement (z/q/s/d), x pour quitter : ", list(DIRECTIONS) + ["x"])
+        touche = choisir("Déplacement (z/q/s/d), x pour quitter : ", list(DIRECTIONS) + ["x"])  #list(DIRECTIONS) donne les clés du dictionnaire, et on y ajoute "x". Toute autre touche est refusée par choisir()
         if touche == "x":
             print("Vous avez abandonné le donjon.")
             return
-        nom, d_ligne, d_colonne = DIRECTIONS[touche]
-        nouvelle_position = (position[0] + d_ligne, position[1] + d_colonne)
+        nom, d_ligne, d_colonne = DIRECTIONS[touche]                            #on déballe ces 3 valeurs dans trois variables.
+        nouvelle_position = (position[0] + d_ligne, position[1] + d_colonne)            #On ajoute le déplacement à la position actuelle
         if entrer_case(heros, labyrinthe, nouvelle_position):
-            position = nouvelle_position
+            position = nouvelle_position                            #Le héros change de position seulement si entrer_case() renvoie True
             if labyrinthe.get_case(*position) == SORTIE:
                 print("VICTOIRE !")
                 return
