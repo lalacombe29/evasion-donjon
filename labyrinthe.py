@@ -27,12 +27,12 @@ class Labyrinthe:
     def __init__(self, chemin_fichier: str) -> None:
         # chemin pris depuis le dossier de ce fichier : marche même si Python est lancé depuis un autre dossier
         chemin_fichier = os.path.join(os.path.dirname(os.path.abspath(__file__)), chemin_fichier)
-        self._grille: list[list[str]] = []                          #On crée une liste vide  
-        with open(chemin_fichier, encoding="utf-8") as fichier:
+        self._grille: list[list[str]] = []                          #On crée une liste vide
+        with open(chemin_fichier, encoding="utf-8") as fichier:     #"utf-8" permet de lire correctement les accents
             for ligne in fichier:                               #on lit ligne par ligne
                 if ligne.strip() != "":                          # on ignore les lignes vides (strip enleve les espaces si il ne reste rien)
                     self._grille.append(list(ligne.rstrip("\n")))  # une ligne devient une liste de caractères (rstrip enlève le retour à la ligne)
-        self._depart: tuple[int, int] = (0, 0)          #on cherche H
+        self._depart: tuple[int, int] = (0, 0)          #on cherche H, et (0,0) c'est une valeur par defaut si pas de H)
         for l in range(len(self._grille)):              #on utilise range(len(liste)) parce qu'on a besoin des numéros, pas seulement du contenu des cases.
             for c in range(len(self._grille[l])):       
                 if self._grille[l][c] == DEPART:           #cherche H
@@ -56,12 +56,12 @@ class Labyrinthe:
         """Vue du héros, qui ne voit que immédiatement autour de sa case. Exemple d'affichage :
         Les passages possibles sont : nord, sud."""
         l, c = position                              # on « déballe » le tuple
-        passages: list[str] = []
+        passages: list[str] = []                    #Une liste vide, qui va recevoir les noms des directions possibles
         for touche in DIRECTIONS:
             nom, dl, dc = DIRECTIONS[touche]         # ex : "nord", -1, 0
             if self.get_case(l + dl, c + dc) != MUR:
-                passages.append(nom)
-        print("Les passages possibles sont : " + ", ".join(passages))
+                passages.append(nom)                        #Si ce n'est pas un mur, on ajoute le nom de la direction à la liste
+        print("Les passages possibles sont : " + ", ".join(passages))       #+ et passage collent les éléments de la liste : nord, sud
 
     def afficher(self, position_heros: tuple[int, int]) -> None:
         """Vue du héros, en mode lumière : affichage de toute la carte, en couleur (héros @ en vert, monstres en rouge...)."""
@@ -70,13 +70,13 @@ class Labyrinthe:
             for c in range(len(self._grille[l])):
                 case = self._grille[l][c]
                 if (l, c) == position_heros:
-                    texte += Fore.GREEN + "@" + Style.RESET_ALL
+                    texte += Fore.GREEN + "@" + Style.RESET_ALL     #Fore.GREEN : « à partir d'ici, écris en vert » et reset c'est revenir à la couleur  
                 elif case in "GKD":
                     texte += Fore.RED + case + Style.RESET_ALL
                 elif case == POTION:
-                    texte += Fore.MAGENTA + case + Style.RESET_ALL
+                    texte += Fore.MAGENTA + case + Style.RESET_ALL          #potion
                 elif case == SORTIE:
-                    texte += Fore.YELLOW + case + Style.RESET_ALL
+                    texte += Fore.YELLOW + case + Style.RESET_ALL           #sortie
                 else:
                     texte += case
             print(texte)
@@ -86,9 +86,9 @@ class Labyrinthe:
     def voisins(self, position: tuple[int, int]) -> list[tuple[int, int]]:
         """Les cases voisines (nord, sud, ouest, est) qui ne sont pas des murs."""
         l, c = position
-        resultat: list[tuple[int, int]] = []
+        resultat: list[tuple[int, int]] = []               #On déballe la position, et on prépare une liste vide pour le résultat.
         for touche in DIRECTIONS:
             nom, dl, dc = DIRECTIONS[touche]
-            if self.get_case(l + dl, c + dc) != MUR:
+            if self.get_case(l + dl, c + dc) != MUR:          #on teste les 4 directions, et on garde celles qui ne sont pas des murs
                 resultat.append((l + dl, c + dc))
-        return resultat
+        return resultat                                         #renvoie une liste qui va servir pour construire_arbre()   
