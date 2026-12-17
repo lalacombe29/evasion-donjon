@@ -147,5 +147,5 @@ Claude Code.
 
 ## Bilan du jalon 2 (fin du TD15-16)
 
-- Ce que l'IA nous a fait gagner : Elle nous a fait gagner du temps en terme d'écriture. Les directions étaient clair mais là où nous avons eu du mal était dans l'écriture du code.
+- Ce que l'IA nous a fait gagner : Elle nous a fait gagner du temps en terme d'écriture. Les directions étaient clair mais là où nous avons eu du mal était dans l'écriture du code, elle a joué le role de prof en nous expliquant comment marchait les fonctions et comment construire le code, quelles fonctions étaient reliées entre elles.
 - Ce qu'elle a mal fait / ce qu'on a dû corriger :Lorqu'il y avait des erreurs dans le code de temps en temps elle nous disait de faire certaine chose mais qui me fonctionnait pas.
