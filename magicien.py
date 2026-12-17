@@ -16,7 +16,7 @@ class Magicien(Personnage):
         if self._mana < 5:
             return 2                #coup de bâton
         self._mana -= 5
-        return 12
+        return 12                   #boule de feu
 
     def boire_potion(self) -> None:
         super().boire_potion()          #on gagne 15pv avec la potion

@@ -137,7 +137,7 @@ Claude Code.
   `Co-Authored-By: Claude`). À partir du 17/12, j'ai réussi à faire ça tout seul.
 - **Gardé / rejeté** : L'IA m'aide si  je n'arrive pas à faire de commit.
 - **Vérifié** : J'ai vérifié que Louis-Arthur avait bien reçu mon code.
-- **Appris** : Le code marchait quand même et les commits étaient bien fait
+- **Appris** : Le code marchait quand même et les commits étaient bien fait.
 
 ---
 
