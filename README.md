@@ -1,6 +1,6 @@
 # L'Évasion du Donjon
 
-Projet de Louis-Arthur LACOMBE (A) et Yohan DIXNEUF (B) - TD13-16 Structures de données & Algorithmique, EIGSI
+Projet de Louis-Arthur LACOMBE (A) 30% et Yohan DIXNEUF (B) 70% - TD13-16 Structures de données & Algorithmique, EIGSI
 
 ## Le jeu
 
